@@ -1,0 +1,14 @@
+{
+  "name": "esellerstore-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Esellerstore reseller marketplace - seller panel (API + Web)",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "db:setup": "npm --prefix server run db:push && npm --prefix server run db:seed",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "node scripts/dev.js",
+    "build": "npm --prefix client run build"
+  }
+}

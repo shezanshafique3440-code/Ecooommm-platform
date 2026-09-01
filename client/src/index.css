@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-[13px] text-ink antialiased;
+  }
+  /* The panel keeps every heading in the same muted navy. */
+  h1, h2, h3, h4 {
+    @apply font-semibold text-ink;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card bg-white shadow-card;
+  }
+  .card-title {
+    @apply px-5 pt-4 pb-3 text-[15px] font-semibold text-ink;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-[13px]
+           font-medium transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-brand-500 text-white hover:bg-brand-600;
+  }
+  .btn-soft {
+    @apply btn bg-brand-50 text-brand-600 hover:bg-brand-100;
+  }
+  .btn-ghost {
+    @apply btn border border-ink-line bg-white text-ink-soft hover:bg-canvas;
+  }
+  .btn-gold {
+    @apply btn bg-[#f6e7bd] text-[#8a6d1f] hover:bg-[#f0dca6];
+  }
+
+  .field {
+    @apply w-full rounded-md border border-ink-line bg-white px-3 py-2 text-[13px] text-ink
+           outline-none transition placeholder:text-ink-mute focus:border-brand-400
+           focus:ring-2 focus:ring-brand-100;
+  }
+  .label {
+    @apply mb-1.5 block text-[12px] font-medium text-ink-soft;
+  }
+
+  /* Zebra-striped data tables, matching the panel's list screens. */
+  .data-table {
+    @apply w-full table-fixed border-collapse text-left align-top;
+  }
+  .data-table thead th {
+    @apply truncate px-2 py-3 text-[11px] font-semibold text-ink sm:px-4 sm:text-[12px];
+  }
+  .data-table tbody td {
+    @apply px-2 py-3 align-top text-[12.5px] text-ink-soft sm:px-4;
+  }
+  .data-table tbody tr:nth-child(odd) {
+    @apply bg-[#f7f9fc];
+  }
+
+  .badge {
+    @apply inline-flex items-center whitespace-nowrap rounded px-2 py-[3px] text-[11px] font-semibold leading-none;
+  }
+  .scroll-x {
+    @apply overflow-x-auto;
+  }
+}
+
+/* Thin scrollbars so wide tables don't dominate the card. */
+.scroll-x::-webkit-scrollbar,
+.side-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.scroll-x::-webkit-scrollbar-thumb,
+.side-scroll::-webkit-scrollbar-thumb {
+  background: #cfd8e5;
+  border-radius: 99px;
+}
